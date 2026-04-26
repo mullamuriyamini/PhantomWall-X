@@ -1,0 +1,14 @@
+version: "3.9"
+
+services:
+  ssh-honeypot:
+    build: ./honeypots/ssh
+    container_name: phantomwall_ssh
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./telemetry:/telemetry
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
